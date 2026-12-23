@@ -1,0 +1,43 @@
+// A Wix Custom Element host for the existing Packages section. No design rules.
+// This element owns iframe sizing; the section owns the natural content height.
+const PTMD_ORIGIN = 'https://freequincy.github.io';
+const PTMD_LIVE = `${PTMD_ORIGIN}/section.html?section=packages`;
+const PTMD_PREVIEW = `${PTMD_ORIGIN}/section-packages-flow-preview.html?section=packages`;
+class PtmdPackagesFlow extends HTMLElement {
+  static get observedAttributes() { return ['src']; }
+  constructor() {
+    super();
+    const root = this.attachShadow({mode:'open'});
+    const frame = document.createElement('iframe');
+    frame.title = 'Packages & Pricing';
+    frame.style.cssText = 'display:block;width:100%;height:80px;border:0;margin:0;padding:0';
+    this.frame = frame;
+    root.append(frame);
+    this.receive = ({source,origin,data}) => {
+      if (source !== frame.contentWindow || origin !== PTMD_ORIGIN ||
+          data?.type !== 'ptmd-resize' || data?.source !== 'ptmd-section' ||
+          !Number.isInteger(data.height) || data.height < 1 || data.height > 20000) return;
+      const height = `${data.height}px`;
+      frame.style.height = height;
+      this.style.height = height;
+    };
+  }
+  connectedCallback() {
+    this.style.display = 'block';
+    this.style.width = '100%';
+    this.style.margin = '0';
+    this.style.padding = '0';
+    this.style.border = '0';
+    this.style.boxSizing = 'border-box';
+    window.addEventListener('message',this.receive);
+    this.updateSource();
+  }
+  disconnectedCallback() { window.removeEventListener('message',this.receive); }
+  attributeChangedCallback() { if (this.isConnected) this.updateSource(); }
+  updateSource() {
+    const src = this.getAttribute('src') === PTMD_PREVIEW ? PTMD_PREVIEW : PTMD_LIVE;
+    // The iframe rewrites its own history to /; compare the source attribute.
+    if (this.frame.getAttribute('src') !== src) this.frame.src = src;
+  }
+}
+if (!customElements.get('ptmd-packages-flow')) customElements.define('ptmd-packages-flow',PtmdPackagesFlow);
