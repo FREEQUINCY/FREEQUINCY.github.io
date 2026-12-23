@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Prime Time Mobile Detailing Section</title>
     <meta name="description" content="Prime Time Mobile Detailing section" />
-    <script>history.replaceState(null, '', '/' + location.search);</script>
+    <script>
+      window.__ptmdRequestedSection = new URLSearchParams(location.search).get('section');
+      history.replaceState(null, '', '/');
+    </script>
     <script type="module" crossorigin src="/assets/index-Dn7tp5Rc.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/ui-vendor-CvDkHc1-.js" />
     <link rel="modulepreload" crossorigin href="/assets/utils-vendor-CtBuDxji.js" />
@@ -19,7 +22,7 @@
     <script src="https://public-frontend-cos.metadl.com/commonfile/appPlugins-prod-1795616324228.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
       (() => {
-        const section = new URLSearchParams(location.search).get('section') || 'hero';
+        const section = window.__ptmdRequestedSection || new URLSearchParams(location.search).get('section') || 'hero';
         const selectorMap = {
           promo: ['.winter'], hero: ['.hero'], 'pay-later': ['.pay-options'],
           featured: ['.feature'], packages: ['#packages'], services: ['.moreStrip'],
