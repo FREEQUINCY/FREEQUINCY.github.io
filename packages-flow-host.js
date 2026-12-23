@@ -23,6 +23,23 @@ class PtmdPackagesFlow extends HTMLElement {
     };
   }
   connectedCallback() {
+    // Remove browser-default space only from an isolated embed document.
+    // Never reset the parent Wix page or a document containing other content.
+    const removeWrapperSpace = () => {
+      const standalone = this.isConnected && window.parent !== window &&
+        this.parentElement === document.body &&
+        [...document.body.children].every(node => node === this ||
+          ['SCRIPT','STYLE','LINK','TEMPLATE'].includes(node.tagName));
+      if (standalone) {
+        for (const node of [document.documentElement, document.body]) {
+          node.style.margin = '0';
+          node.style.padding = '0';
+        }
+      }
+    };
+    if (document.readyState === 'loading')
+      document.addEventListener('DOMContentLoaded',removeWrapperSpace,{once:true});
+    else removeWrapperSpace();
     this.style.display = 'block';
     this.style.width = '100%';
     this.style.margin = '0';
