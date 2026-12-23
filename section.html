@@ -1,69 +1,55 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prime Time Mobile Detailing Section</title>
-  <style>
-    html, body { margin: 0; padding: 0; width: 100%; background: transparent; }
-    iframe { display: block; width: 100%; height: 600px; margin: 0; padding: 0; border: 0; }
-  </style>
-</head>
-<body>
-  <iframe id="ptmd-home" src="/" title="Prime Time Mobile Detailing section"></iframe>
-  <script>
-    const frame = document.getElementById('ptmd-home');
-    const section = new URLSearchParams(location.search).get('section') || 'hero';
-    const selectorMap = {
-      promo: ['.winter'],
-      hero: ['.hero'],
-      'pay-later': ['.pay-options'],
-      featured: ['.feature'],
-      packages: ['#packages'],
-      services: ['.moreStrip'],
-      process: ['#process'],
-      faq: ['#faq']
-    };
-    function resize() {
-      try {
-        const doc = frame.contentDocument;
-        doc.documentElement.style.margin = '0';
-        doc.documentElement.style.padding = '0';
-        doc.documentElement.style.overflow = 'visible';
-        doc.body.style.margin = '0';
-        doc.body.style.padding = '0';
-        doc.body.style.overflow = 'visible';
-        const header = doc.querySelector('header');
-        const main = doc.querySelector('main');
-        const footer = doc.querySelector('footer');
-        if (header) header.style.display = 'none';
-        if (footer) footer.style.display = 'none';
-        const children = [...doc.querySelectorAll('main > *')];
-        children.forEach(el => {
-          el.dataset.ptmdHidden = '1';
-          el.style.display = 'none';
-        });
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Prime Time Mobile Detailing Section</title>
+    <meta name="description" content="Prime Time Mobile Detailing section" />
+    <script>history.replaceState(null, '', '/');</script>
+    <script type="module" crossorigin src="/assets/index-Dn7tp5Rc.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/ui-vendor-CvDkHc1-.js" />
+    <link rel="modulepreload" crossorigin href="/assets/utils-vendor-CtBuDxji.js" />
+    <link rel="modulepreload" crossorigin href="/assets/query-vendor-CtVUUTOn.js" />
+    <link rel="modulepreload" crossorigin href="/assets/router-vendor-5U-24uG_.js" />
+    <link rel="stylesheet" crossorigin href="/assets/index-BiYknVyo.css" />
+    <style>html,body{margin:0;padding:0;width:100%;min-width:0;overflow-x:hidden}*,*::before,*::after{box-sizing:border-box}</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://public-frontend-cos.metadl.com/commonfile/appPlugins-prod-1795616324228.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+      (() => {
+        const section = new URLSearchParams(location.search).get('section') || 'hero';
+        const selectorMap = {
+          promo: ['.winter'], hero: ['.hero'], 'pay-later': ['.pay-options'],
+          featured: ['.feature'], packages: ['#packages'], services: ['.moreStrip'],
+          process: ['#process'], faq: ['#faq']
+        };
         const selectors = selectorMap[section] || selectorMap.hero;
-        const selected = selectors.flatMap(sel => [...doc.querySelectorAll(sel)]);
-        selected.forEach(el => {
-          let node = el;
-          while (node && node !== main) {
-            node.dataset.ptmdHidden = '';
-            node.style.display = '';
-            node = node.parentElement;
+        let lastHeight = 0;
+        function resize() {
+          const main = document.querySelector('main');
+          if (!main) return false;
+          document.querySelectorAll('header,footer').forEach(e => e.style.display = 'none');
+          [...main.children].forEach(e => e.style.display = 'none');
+          const targets = selectors.flatMap(sel => [...document.querySelectorAll(sel)]);
+          targets.forEach(e => { let n = e; while (n && n !== main) { n.style.display = ''; n = n.parentElement; } });
+          const height = Math.ceil(Math.max(80, ...targets.map(e => e.getBoundingClientRect().bottom), document.documentElement.scrollHeight));
+          if (height !== lastHeight) {
+            lastHeight = height;
+            document.documentElement.style.height = height + 'px';
+            document.body.style.height = height + 'px';
+            if (window.parent !== window) window.parent.postMessage({type:'ptmd-resize', height, source:'ptmd-section'}, '*');
           }
-        });
-        const height = Math.max(
-          doc.documentElement.scrollHeight,
-          doc.body.scrollHeight,
-          ...selected.map(el => el.scrollHeight),
-          80
-        );
-        frame.style.height = Math.ceil(height) + 'px';
-        document.title = `Prime Time Mobile Detailing — ${section}`;
-      } catch (_) {}
-    }
-    frame.addEventListener('load', () => { resize(); setTimeout(resize, 300); setTimeout(resize, 1200); });
-  </script>
-</body>
+          return true;
+        }
+        const watch = () => { if (!resize()) requestAnimationFrame(watch); };
+        watch();
+        window.addEventListener('resize', resize);
+        window.visualViewport && window.visualViewport.addEventListener('resize', resize);
+        new MutationObserver(resize).observe(document.getElementById('root'), {childList:true, subtree:true});
+        new ResizeObserver(resize).observe(document.documentElement);
+      })();
+    </script>
+  </body>
 </html>
