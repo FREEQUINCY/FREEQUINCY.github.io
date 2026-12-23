@@ -37,12 +37,27 @@
         if (header) header.style.display = 'none';
         if (footer) footer.style.display = 'none';
         const children = [...doc.querySelectorAll('main > *')];
-        children.forEach(el => { el.style.display = 'none'; });
+        children.forEach(el => {
+          el.dataset.ptmdHidden = '1';
+          el.style.display = 'none';
+        });
         const selectors = selectorMap[section] || selectorMap.hero;
         const selected = selectors.flatMap(sel => [...doc.querySelectorAll(sel)]);
-        selected.forEach(el => { el.style.display = ''; });
-        const height = selected.reduce((total, el) => Math.max(total, el.scrollHeight), 0);
-        frame.style.height = Math.max(height, 80) + 'px';
+        selected.forEach(el => {
+          let node = el;
+          while (node && node !== main) {
+            node.dataset.ptmdHidden = '';
+            node.style.display = '';
+            node = node.parentElement;
+          }
+        });
+        const height = Math.max(
+          doc.documentElement.scrollHeight,
+          doc.body.scrollHeight,
+          ...selected.map(el => el.scrollHeight),
+          80
+        );
+        frame.style.height = Math.ceil(height) + 'px';
         document.title = `Prime Time Mobile Detailing — ${section}`;
       } catch (_) {}
     }
