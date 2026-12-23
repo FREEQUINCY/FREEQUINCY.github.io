@@ -7,6 +7,7 @@
     <meta name="description" content="Prime Time Mobile Detailing section" />
     <script>
       window.__ptmdRequestedSection = new URLSearchParams(location.search).get('section');
+      if (window.__ptmdRequestedSection === 'packages') document.documentElement.dataset.ptmdFlow = 'packages';
       history.replaceState(null, '', '/');
     </script>
     <script type="module" crossorigin src="/assets/index-Dn7tp5Rc.js"></script>
@@ -15,7 +16,9 @@
     <link rel="modulepreload" crossorigin href="/assets/query-vendor-CtVUUTOn.js" />
     <link rel="modulepreload" crossorigin href="/assets/router-vendor-5U-24uG_.js" />
     <link rel="stylesheet" crossorigin href="/assets/index-BiYknVyo.css" />
-    <style>html,body{margin:0;padding:0;width:100%;min-width:0;overflow-x:hidden}*,*::before,*::after{box-sizing:border-box}</style>
+    <style>html,body{margin:0;padding:0;width:100%;min-width:0;overflow-x:hidden}*,*::before,*::after{box-sizing:border-box}
+      html[data-ptmd-flow=packages],html[data-ptmd-flow=packages] body{height:auto;overflow-x:clip;overflow-y:visible}
+    </style>
   </head>
   <body>
     <div id="root"></div>
@@ -30,6 +33,8 @@
         };
         const selectors = selectorMap[section] || selectorMap.hero;
         let lastHeight = 0;
+        let observedPackage = null;
+        const packageObserver = section === 'packages' ? new ResizeObserver(() => resize()) : null;
         function resize() {
           const main = document.querySelector('main');
           if (!main) return false;
@@ -37,6 +42,22 @@
           [...main.children].forEach(e => e.style.display = 'none');
           const targets = selectors.flatMap(sel => [...document.querySelectorAll(sel)]);
           targets.forEach(e => { let n = e; while (n && n !== main) { n.style.display = ''; n = n.parentElement; } });
+          if (section === 'packages') {
+            const target = targets[0];
+            if (!target) return false;
+            if (observedPackage !== target) {
+              if (observedPackage) packageObserver.unobserve(observedPackage);
+              observedPackage = target;
+              packageObserver.observe(target);
+            }
+            // Measure actual content, never the existing viewport or scroll offset.
+            const height = Math.ceil(target.getBoundingClientRect().height);
+            if (height !== lastHeight) {
+              lastHeight = height;
+              if (window.parent !== window) window.parent.postMessage({type:'ptmd-resize', height, source:'ptmd-section'}, '*');
+            }
+            return true;
+          }
           const height = Math.ceil(Math.max(80, ...targets.map(e => e.getBoundingClientRect().bottom), document.documentElement.scrollHeight));
           if (height !== lastHeight) {
             lastHeight = height;
@@ -51,7 +72,12 @@
         window.addEventListener('resize', resize);
         window.visualViewport && window.visualViewport.addEventListener('resize', resize);
         new MutationObserver(resize).observe(document.getElementById('root'), {childList:true, subtree:true});
-        new ResizeObserver(resize).observe(document.documentElement);
+        if (section === 'packages') {
+          document.fonts?.ready.then(resize);
+          document.getElementById('root').addEventListener('toggle', resize, true);
+        } else {
+          new ResizeObserver(resize).observe(document.documentElement);
+        }
       })();
     </script>
   </body>
