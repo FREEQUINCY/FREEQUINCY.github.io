@@ -35,7 +35,7 @@
         let lastHeight = 0;
         let observedPackage = null;
         const packageObserver = section === 'packages' ? new ResizeObserver(() => resize()) : null;
-        function resize() {
+        function resize(force=false) {
           const main = document.querySelector('main');
           if (!main) return false;
           document.querySelectorAll('header,footer').forEach(e => e.style.display = 'none');
@@ -52,7 +52,7 @@
             }
             // Measure actual content, never the existing viewport or scroll offset.
             const height = Math.ceil(target.getBoundingClientRect().height);
-            if (height !== lastHeight) {
+            if (height !== lastHeight || force===true) {
               lastHeight = height;
               if (window.parent !== window) window.parent.postMessage({type:'ptmd-resize', height, source:'ptmd-section'}, '*');
             }
@@ -70,6 +70,9 @@
         const watch = () => { if (!resize()) requestAnimationFrame(watch); };
         watch();
         window.addEventListener('resize', resize);
+        window.addEventListener('message',ev=>{
+          if(ev.source===parent&&ev.data?.type==='ptmd-measure-section') resize(true);
+        });
         window.visualViewport && window.visualViewport.addEventListener('resize', resize);
         new MutationObserver(resize).observe(document.getElementById('root'), {childList:true, subtree:true});
         if (section === 'packages') {

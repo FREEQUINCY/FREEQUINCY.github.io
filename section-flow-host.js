@@ -11,14 +11,17 @@ class PtmdSectionFlow extends HTMLElement {
     frame.title = 'Prime Time Mobile Detailing';
     frame.style.cssText = 'display:block;width:100%;height:80px;border:0;margin:0;padding:0';
     this.frame = frame;
+    this.requestMeasure=()=>frame.contentWindow?.postMessage({type:'ptmd-measure-section'},PTMD_ORIGIN);
+    frame.addEventListener('load',this.requestMeasure);
+    this.visibility=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))this.requestMeasure();});
     root.append(frame);
     this.receive = ({source,origin,data}) => {
       if (source !== frame.contentWindow || origin !== PTMD_ORIGIN ||
           data?.type !== 'ptmd-resize' || data?.source !== 'ptmd-section' ||
           !Number.isInteger(data.height) || data.height < 1 || data.height > 20000) return;
       const height = `${data.height}px`;
-      frame.style.height = height;
-      this.style.height = height;
+      if(frame.style.height!==height) frame.style.height = height;
+      if(this.style.height!==height) this.style.height = height;
     };
   }
   connectedCallback() {
@@ -45,10 +48,12 @@ class PtmdSectionFlow extends HTMLElement {
     this.style.padding = '0';
     this.style.border = '0';
     this.style.boxSizing = 'border-box';
+    this.style.overflowAnchor = 'none';
+    this.visibility.observe(this);
     window.addEventListener('message',this.receive);
     this.updateSource();
   }
-  disconnectedCallback() { window.removeEventListener('message',this.receive); }
+  disconnectedCallback() { this.visibility.disconnect(); window.removeEventListener('message',this.receive); }
   attributeChangedCallback() { if (this.isConnected) this.updateSource(); }
   updateSource() {
     const section=this.getAttribute('section');
