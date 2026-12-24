@@ -6,7 +6,7 @@
 <script>
 (()=>{
  const allowed=new Set(['header','promo','hero','pay-later','featured','packages','services','process','faq','footer']);
- const key=new URLSearchParams(location.search).get('section')||'packages';
+ const key=new URLSearchParams(location.search).get('section')||'hero';
  if(!allowed.has(key)) return;
  const fit=document.getElementById('fit'),frame=document.createElement('iframe');
  frame.title='Prime Time Mobile Detailing '+key;fit.append(frame);
