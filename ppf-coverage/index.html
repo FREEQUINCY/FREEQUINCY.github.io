@@ -4,7 +4,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--black);color:var(--paper);min-width:0}
 main{width:100%;margin:0;padding:0;display:block}
-.spec-slice{max-width:1180px;padding:0 clamp(12px,3vw,36px);margin:0 auto}
+.spec-slice{width:100%;max-width:none;padding:0;margin:0}
 .coverage-diagram{max-width:none;margin:0;padding:0;color:var(--secondary)}
 .coverage-diagram figcaption{font-size:clamp(12px,1.3vw,14px);line-height:1.45;margin:8px 0 0}
 .comparison{margin:20px 0 0;border-top:1px solid var(--border);padding:16px 0 0}
@@ -18,7 +18,7 @@ main{width:100%;margin:0;padding:0;display:block}
 .comparison td{color:var(--secondary)}
 .comparison .empty{color:#91939e}
 .comparison .note{color:var(--secondary);font-size:clamp(12px,1.4vw,14px);line-height:1.5;margin:0;padding:12px 0 0}
-@media(max-width:480px){.spec-slice{padding-inline:10px}.comparison{margin-top:14px;padding-top:12px}.comparison h2{margin-bottom:10px}.comparison th,.comparison td{padding:10px 2px}.comparison table{font-size:12px}.comparison th:first-child{width:29%}.comparison thead th:last-child{width:20%}.comparison td:not(:first-child),.comparison thead th:not(:first-child){text-align:center}.comparison .note{padding-top:10px}}
+@media(max-width:480px){.comparison{margin-top:14px;padding-top:12px}.comparison h2{margin-bottom:10px}.comparison th,.comparison td{padding:10px 2px}.comparison table{font-size:12px}.comparison th:first-child{width:29%}.comparison thead th:last-child{width:20%}.comparison td:not(:first-child),.comparison thead th:not(:first-child){text-align:center}.comparison .note{padding-top:10px}}
 .coverage-picture {position:relative;background:#0a0a0d;border-radius:8px;overflow:hidden}
 .coverage-picture img {display:block;width:100%;height:auto}
 .coverage-pin {position:absolute;left:var(--pin-x);top:var(--pin-y);height:var(--pin-line);transform:translateX(-50%);z-index:1}
