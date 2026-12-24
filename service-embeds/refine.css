@@ -50,3 +50,27 @@ html[data-ptmd-service] .guidance .inlineLinks a{display:inline-flex;align-items
  html[data-ptmd-service] .shop .guidance .inlineLinks{gap:1px 14px;font-size:13px}
  html[data-ptmd-service] .guidance .inlineLinks a{min-height:44px}
 }
+
+/* Additive service-specific splice selectors; prior mold/ceramic styling is unchanged. */
+html[data-ptmd-section=options] .shop main>:not(.infoRows),html[data-ptmd-section=quote] .shop main>:not(.subHero){display:none!important}
+html[data-ptmd-section=options] .infoRows>div{padding:20px 0;gap:14px 5%}
+html[data-ptmd-section=options] .infoRows>div:first-child{padding-top:0}
+html[data-ptmd-section=options] .infoRows>div:last-child{padding-bottom:0;border-bottom:0}
+html[data-ptmd-section=quote] .subHero{background:#f4f8fc;color:#142235}
+html[data-ptmd-section=quote] .subHero .shell{display:block}
+html[data-ptmd-section=quote] .subHero .shell>img,html[data-ptmd-section=quote] .subHero .crumb,html[data-ptmd-section=quote] .subHero h1{display:none!important}
+html[data-ptmd-section=quote] .subHero p{color:#36465b;margin:0 0 12px}
+html[data-ptmd-section=quote] .subHero a.action{margin:0;min-height:44px;font-size:13px;font-weight:700;background:var(--blue);color:#fff}
+@media(max-width:599px){
+ html[data-ptmd-service=boat] .rateChoices,html[data-ptmd-service=rv] .rateChoices,html[data-ptmd-service=truck] .rateChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html[data-ptmd-service]:not([data-ptmd-service=mold]):not([data-ptmd-service=ceramic]) .serviceList article b{white-space:normal;text-align:right;font-size:23px}
+ html[data-ptmd-section=options] .infoRows>div{gap:7px;padding:17px 0}
+ html[data-ptmd-section=options] .infoRows h2{font-size:clamp(23px,6.8vw,28px)}
+ html[data-ptmd-section=quote] .subHero a.action{width:100%;justify-content:center;text-align:center}
+}
+/* Fleet's per-vehicle price unit needs a wider price column at desktop widths. */
+@media(min-width:900px){
+ html[data-ptmd-service=fleet] .serviceList article{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(180px,208px) minmax(170px,190px)}
+ html[data-ptmd-service=fleet] .serviceList article b{font-size:26px;white-space:normal}
+}
+html[data-ptmd-service=fleet] .oilInput input{font-size:16px;min-height:44px}

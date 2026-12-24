@@ -14,3 +14,15 @@ Canonical source: [Atoms](https://1420862-ae9e607eb5974354a627326ebaa4e4a7-6-lat
 - Ceramic: [source route](https://1420862-ae9e607eb5974354a627326ebaa4e4a7-6-latest.app.atoms.dev/services/ceramic), `#rates` and `.guidance`, seven vehicle choices.
 
 Embeds: `/service-embeds/section.html?service=mold|ceramic&section=packages|before-you-book`; review `/service-embeds/index.html?width=320|393|430|768|1280`.
+
+## All remaining service pages — review expansion (2026-12-24)
+
+The public source route directory lists twelve unique specialty service pages. The additional declared /services/tesla route resolves to New Car Prep rather than a unique Tesla package page. Auto pricing remains the already-spliced homepage packages section. The 13 entries in routes.js (12 unique specialty pages plus Tesla alias) preserve the source routes:
+- `#rates`: mold, ceramic, film, tint, oil, boat, rv, truck, fleet.
+- `.infoRows`: new-car-prep and tesla alias; source protection options, not a pricing table.
+- `.subHero` quote excerpt: collection and aircraft; source descriptive line and specialty quote action only, not a fabricated price or full duplicate hero.
+- `.guidance`: all 13 routes.
+
+Source link destinations, input calculations and text must match original. Fleet's example discounts remain expressly proposed, not active offers. Source-relative New Car Prep guidance links resolve to the original Atoms navigation route rather than an invalid relative GitHub Pages path. A separate review page offers both slices, viewport controls and literal per-section copyable code. For CMS dynamic usage, bind a stable service key and section to the same custom element; do not change Wix until the owner selects the CMS/static mapping. Review-only embed hosting is separate from Wix editor changes or publishing.
+
+SIM result: all 13 declared service routes rendered at 320, 393, 430, 768 and 1280 pixels; 65 route-width pairs, selector states and Fleet oil calculator inputs (0, 85.50, 999999.99, invalid text) compared to the exact source snapshot. Live Atoms route DOM inventory matched all 14 service-directory and detail routes; live source JS and CSS SHA-256 matched the snapshot (JS 8e2d9283034e5597be791ae61153329b1f3b1dd97a27e8fcb1ca7a9073435a99; CSS 27d69e5f9f7c08453d111dd7f95ddc67bf3996d2d85f5c5483d62add8fcd1632). Desktop/mobile screenshots manually examined; repaired Fleet price-column clipping before passing. No Urable or Wix submissions. Wix CMS/editor behavior is not verified by this SIM.

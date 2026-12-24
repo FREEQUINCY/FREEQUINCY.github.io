@@ -1,17 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Prime Time Mobile Detailing — service section</title>
-<script>
+<script src="/service-embeds/routes.js"></script><script>
 // Only source-verified routes are admitted. No product, price or link data is copied into this adapter.
-const PTMD_SERVICES={mold:'/services/mold',ceramic:'/services/ceramic'};
-const PTMD_SECTIONS={packages:'#rates','before-you-book':'.guidance'};
+const PTMD_SERVICES=PTMD_SERVICE_REGISTRY.routes;
 const PTMD_QUERY=new URLSearchParams(location.search),PTMD_SERVICE=PTMD_QUERY.get('service'),PTMD_SECTION=PTMD_QUERY.get('section');
 const PTMD_ENTRY=location.pathname+location.search;
-const PTMD_VALID=Object.hasOwn(PTMD_SERVICES,PTMD_SERVICE)&&Object.hasOwn(PTMD_SECTIONS,PTMD_SECTION);
-if(PTMD_VALID){document.documentElement.dataset.ptmdService=PTMD_SERVICE;document.documentElement.dataset.ptmdSection=PTMD_SECTION;history.replaceState(null,'',PTMD_SERVICES[PTMD_SERVICE]);}
+const PTMD_ROUTE=Object.hasOwn(PTMD_SERVICES,PTMD_SERVICE)?PTMD_SERVICES[PTMD_SERVICE]:null;
+const PTMD_VALID=PTMD_ROUTE&&Object.hasOwn(PTMD_ROUTE.sections,PTMD_SECTION);
+if(PTMD_VALID){document.documentElement.dataset.ptmdService=PTMD_SERVICE;document.documentElement.dataset.ptmdSection=PTMD_SECTION;history.replaceState(null,'',PTMD_ROUTE.route);}
 </script>
 <link rel="stylesheet" href="/home-embeds-20261224/assets/index-BiYknVyo.css"><link rel="stylesheet" href="/service-embeds/refine.css">
 <script type="module" src="/home-embeds-20261224/assets/index-Dn7tp5Rc.js"></script>
 </head><body><div id="root"></div><script>
-(()=>{const root=document.getElementById('root');if(!PTMD_VALID){root.textContent='Unknown service section';return;}const selector=PTMD_SECTIONS[PTMD_SECTION];let target=null,last=0,queued=false,hostOrigin=null;
+(()=>{const root=document.getElementById('root');if(!PTMD_VALID){root.textContent='Unknown service section';return;}const selector=PTMD_ROUTE.sections[PTMD_SECTION];let target=null,last=0,queued=false,hostOrigin=null;
 const resize=new ResizeObserver(queue);function measure(force=false){queued=false;const node=root.querySelector('.shop main>'+selector);if(!node)return;if(node!==target){if(target)resize.unobserve(target);target=node;resize.observe(node);}
 for(const v of root.querySelectorAll('video'))if(!target.contains(v)){v.autoplay=false;v.pause();v.preload='none';}
 if(!document.documentElement.dataset.ptmdReady){document.documentElement.dataset.ptmdReady='1';history.replaceState(null,'',PTMD_ENTRY)}
@@ -20,5 +20,5 @@ function queue(){if(!queued){queued=true;requestAnimationFrame(()=>measure())}}
 new MutationObserver(queue).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['class','aria-expanded','aria-pressed']});window.addEventListener('resize',queue);window.addEventListener('load',queue,{once:true});document.fonts?.ready.then(queue);document.fonts?.addEventListener('loadingdone',queue);root.addEventListener('load',queue,true);root.addEventListener('toggle',queue,true);
 window.addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='ptmd-measure-section')return;hostOrigin=e.origin==='null'?null:e.origin;measure(true)});
 // Keep the exact source destination. Embedded external booking/quote links open in the current top-level tab.
-root.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const u=new URL(a.getAttribute('href'),location.origin+PTMD_SERVICES[PTMD_SERVICE]);if(['http:','https:'].includes(u.protocol))a.target='_top';},true);queue();})();
+root.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const raw=a.getAttribute('href'),u=new URL(raw,PTMD_SERVICE_REGISTRY.source+PTMD_ROUTE.route);if(['http:','https:'].includes(u.protocol)){if(raw.startsWith('/')){e.preventDefault();e.stopPropagation();window.open(u.href,'_top');}else a.target='_top';}},true);queue();})();
 </script></body></html>
