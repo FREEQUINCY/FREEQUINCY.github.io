@@ -17,6 +17,9 @@ html[data-ptmd-section] #root{visibility:hidden}html[data-ptmd-ready] #root{visi
 html[data-ptmd-section]:not([data-ptmd-section=header]) .shop>header,html[data-ptmd-section]:not([data-ptmd-section=footer]) .shop>footer,html[data-ptmd-section=header] .shop>main,html[data-ptmd-section=footer] .shop>main{display:none!important}
 html[data-ptmd-section=promo] .shop main>:not(.winter),html[data-ptmd-section=hero] .shop main>:not(.hero),html[data-ptmd-section=pay-later] .shop main>:not(.pay-options),html[data-ptmd-section=featured] .shop main>:not(.feature),html[data-ptmd-section=packages] .shop main>:not(#packages),html[data-ptmd-section=services] .shop main>:not(.moreStrip),html[data-ptmd-section=process] .shop main>:not(#process),html[data-ptmd-section=faq] .shop main>:not(#faq){display:none!important}
 html[data-ptmd-section=header] .shop header{position:relative;top:auto}html[data-ptmd-section=header] .shop header nav.show{max-height:none;overflow:visible}
+
+/* Ryan-approved: remove the single extra CTA sentence below the package list. */
+html[data-ptmd-section=packages] #packages .advice{display:none!important}
 </style></head><body><div id="root"></div>
 <script>
 (()=>{
