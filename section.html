@@ -22,12 +22,12 @@ html[data-ptmd-section=header] .shop header{position:relative;top:auto}html[data
 html[data-ptmd-section=packages] #packages .advice{display:none!important}
 /* Match the package canvas to its original background, including any fixed host reserve. */
 html[data-ptmd-section=packages],html[data-ptmd-section=packages] body{background:#f1f5fa}
-</style><link rel="stylesheet" href="/home-embeds-20261224/mobile-refine.css"></head><body><div id="root"></div>
+</style><link rel="stylesheet" href="/home-embeds-20261224/mobile-refine.css"><script src="/ptmd-embed-links.js"></script></head><body><div id="root"></div>
 <script>
 (()=>{
  const key=PTMD_SECTION,selector=PTMD_SECTIONS[key],root=document.getElementById('root');
  if(!selector){root.textContent='Unknown homepage section';document.documentElement.dataset.ptmdReady='1';return;}
- let last=0,target=null,scheduled=false,hostOrigin=null,hostNavigation=false;
+ let last=0,target=null,scheduled=false,hostOrigin=null;
  const resize=new ResizeObserver(()=>queue());
  function send(force=false){
    const node=root.querySelector('.shop '+selector);if(!node)return;
@@ -43,16 +43,17 @@ html[data-ptmd-section=packages],html[data-ptmd-section=packages] body{backgroun
  const mutation=new MutationObserver(queue);mutation.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['class','aria-expanded','open']});
  window.addEventListener('resize',queue);window.addEventListener('load',queue,{once:true});document.fonts?.ready.then(queue);document.fonts?.addEventListener('loadingdone',queue);
  root.addEventListener('toggle',queue,true);root.addEventListener('load',queue,true);
- window.addEventListener('message',e=>{if(e.source!==parent)return;if(e.data?.type==='ptmd-measure-section'){hostOrigin=e.origin;hostNavigation=e.data.navigation===true;send(true)}});
- // Retain original hrefs. Separate frame links should not load a new page inside an embed.
+ window.addEventListener('message',e=>{if(e.source!==parent)return;if(e.data?.type==='ptmd-measure-section'){hostOrigin=e.origin;send(true)}});
+ // Direct source booking URLs and the owner's quote page mapping apply only within this embed.
+ PTMD_EMBED_LINKS.watch(root);
  root.addEventListener('click',e=>{
-   const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-   const u=new URL(a.getAttribute('href'),location.origin+'/');
-   if(!['http:','https:'].includes(u.protocol))return;
-   const keyByHash={'#packages':'packages','#process':'process','#faq':'faq'};
-   if(hostNavigation&&hostOrigin&&parent!==window&&u.origin===location.origin&&u.pathname==='/'&&keyByHash[u.hash]){e.preventDefault();e.stopPropagation();parent.postMessage({type:'ptmd-navigate',source:'ptmd-section',section:key,target:keyByHash[u.hash],href:a.getAttribute('href')},hostOrigin);return;}
-   a.target='_top';
+   const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented)return;
+   const href=PTMD_EMBED_LINKS.normalize(a);
+   if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!href?.startsWith('https://'))return;
+   const u=new URL(href),keyByHash={'#packages':'packages','#howitworks':'process'};
+   if(hostOrigin&&hostOrigin===location.origin&&parent!==window&&u.origin===PTMD_EMBED_LINKS.site&&u.pathname==='/'&&keyByHash[u.hash]){e.preventDefault();e.stopPropagation();parent.postMessage({type:'ptmd-navigate',source:'ptmd-section',section:key,target:keyByHash[u.hash],href},hostOrigin);}
  },true);
  queue();
 })();
 </script></body></html>
+
